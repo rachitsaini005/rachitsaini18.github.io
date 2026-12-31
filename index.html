@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,11 +13,15 @@ content="Academic and research profile of Rachit Saini, Electrical Engineering u
 
 <link rel="canonical" href="https://rachitsaini.com/">
 
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rachitsaini.com/">
 <meta property="og:title" content="Rachit Saini">
 <meta property="og:description"
-content="Electrical Engineering | Research | Integrated Circuits">
+content="Electrical Engineering undergraduate, researcher in integrated circuits and semiconductor electronics.">
 <meta property="og:image"
 content="https://rachitsaini.com/RachitSaini-PP.png">
+
+<meta name="twitter:card" content="summary">
 
 <link rel="icon" href="RachitSaini-PP.png">
 
@@ -29,59 +34,78 @@ rel="stylesheet">
 
 <style>
 
-/* =====================================
-   GLOBAL
-===================================== */
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
 
 :root {
 
-    --navy: #17365d;
-    --navy-dark: #102943;
+    --primary: #5C82B4;
+    --primary-dark: #416B9D;
 
-    --heading: #252525;
+    --heading: #17365D;
     --text: #444444;
     --muted: #777777;
 
-    --border: #dedede;
-    --light: #f5f6f8;
+    --border: #dddddd;
+    --light: #f5f7fa;
 
-    --link: #245b91;
+    --white: #ffffff;
 
     --serif: 'Libre Baskerville', Georgia, serif;
     --sans: 'Open Sans', Arial, sans-serif;
 
-    --width: 1120px;
+    --font-scale: 1;
+
+    --max-width: 1250px;
 
 }
 
-* {
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+
 }
 
 html {
+
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+
+    scroll-padding-top: 100px;
+
 }
 
 body {
 
     font-family: var(--sans);
 
+    font-size: calc(15px * var(--font-scale));
+
+    line-height: 1.75;
+
     color: var(--text);
 
-    background: #ffffff;
+    background: var(--white);
 
-    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
 
-    line-height: 1.8;
+    min-height: 100vh;
 
 }
 
 a {
 
-    color: var(--link);
+    color: var(--primary-dark);
 
     text-decoration: none;
 
@@ -89,34 +113,68 @@ a {
 
 a:hover {
 
-    color: var(--navy);
+    color: var(--heading);
 
     text-decoration: underline;
 
 }
 
+button,
+input {
 
-/* =====================================
-   HEADER
-===================================== */
+    font: inherit;
 
-header {
+}
 
-    background: var(--navy);
 
-    color: white;
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
-    border-bottom: 4px solid #c6a15b;
+.skip-link {
+
+    position: absolute;
+
+    left: -9999px;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: white;
+
+    padding: 10px 15px;
+
+}
+
+.skip-link:focus {
+
+    left: 15px;
+
+    top: 10px;
+
+}
+
+
+/* =========================================
+   TOP NAVIGATION + TOOLBAR
+========================================= */
+
+.top-header {
+
+    background: var(--primary);
+
+    border-bottom: 1px solid rgba(255,255,255,.2);
 
 }
 
 .header-inner {
 
-    max-width: var(--width);
+    max-width: var(--max-width);
 
     margin: auto;
 
-    padding: 17px 24px;
+    padding: 12px 24px;
 
     display: flex;
 
@@ -124,111 +182,303 @@ header {
 
     justify-content: space-between;
 
-    gap: 25px;
+    gap: 20px;
 
 }
 
-.logo {
 
-    font-family: var(--serif);
+/* Navigation */
 
-    font-size: 19px;
+.main-nav ul {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 34px;
+
+    list-style: none;
+
+}
+
+.main-nav a {
+
+    color: white;
+
+    font-size: 13px;
 
     font-weight: 700;
 
-    color: white;
+    text-transform: uppercase;
+
+    letter-spacing: .4px;
 
     white-space: nowrap;
 
 }
 
-.logo:hover {
-
-    color: white;
-
-    text-decoration: none;
-
-}
-
-nav ul {
-
-    display: flex;
-
-    list-style: none;
-
-    gap: 24px;
-
-    flex-wrap: wrap;
-
-}
-
-nav a {
+.main-nav a:hover {
 
     color: #eeeeee;
 
-    font-size: 12px;
-
-    font-weight: 600;
-
-    letter-spacing: .3px;
-
-    text-transform: uppercase;
-
-}
-
-nav a:hover {
-
-    color: white;
+    text-decoration: underline;
 
 }
 
 
-/* =====================================
-   PAGE CONTAINER
-===================================== */
+/* =========================================
+   UTILITY TOOLBAR
+========================================= */
 
-.container {
+.utility-toolbar {
 
-    max-width: var(--width);
-
-    margin: auto;
-
-    padding: 38px 24px 70px;
-
-}
-
-
-/* =====================================
-   PROFILE
-===================================== */
-
-.profile {
-
-    display: grid;
-
-    grid-template-columns: 190px 1fr;
-
-    gap: 38px;
+    display: flex;
 
     align-items: center;
 
-    padding-bottom: 35px;
+    gap: 13px;
 
-    border-bottom: 1px solid var(--border);
+    color: white;
+
+    flex-shrink: 0;
 
 }
 
+.utility-toolbar button {
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+/* Font size */
+
+.font-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+.font-controls button {
+
+    font-size: 15px;
+
+    padding: 3px;
+
+}
+
+.font-controls button:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* Display modes */
+
+.display-controls {
+
+    display: flex;
+
+    gap: 5px;
+
+}
+
+.display-controls button {
+
+    width: 32px;
+
+    height: 34px;
+
+    border: 2px solid white;
+
+    border-radius: 4px;
+
+    font-weight: 700;
+
+    font-size: 18px;
+
+}
+
+.display-controls button.active {
+
+    background: white;
+
+    color: var(--primary);
+
+}
+
+
+/* Language */
+
+.language-control {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    white-space: nowrap;
+
+}
+
+.language-control button {
+
+    font-size: 14px;
+
+}
+
+.language-control button.active {
+
+    font-weight: 700;
+
+    text-decoration: underline;
+
+}
+
+
+/* Search */
+
+.search-button {
+
+    font-size: 25px;
+
+    padding: 0 5px;
+
+}
+
+
+/* Search panel */
+
+.search-panel {
+
+    display: none;
+
+    background: #f3f5f8;
+
+    padding: 15px 24px;
+
+}
+
+.search-panel.open {
+
+    display: block;
+
+}
+
+.search-inner {
+
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.search-inner input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 10px 14px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 4px;
+
+}
+
+.search-inner button {
+
+    padding: 8px 18px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    background: var(--primary);
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   PROFILE BANNER
+========================================= */
+
+.profile-banner {
+
+    background: var(--primary);
+
+    color: white;
+
+    min-height: 330px;
+
+}
+
+.profile-inner {
+
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 45px 24px;
+
+    display: grid;
+
+    grid-template-columns: 210px minmax(0, 1fr);
+
+    gap: 40px;
+
+    align-items: center;
+
+    position: relative;
+
+}
+
+
+/* Profile photograph */
+
 .profile-photo {
 
-    width: 175px;
+    width: 190px;
 
-    height: 175px;
+    height: 210px;
 
     object-fit: cover;
 
-    border-radius: 3px;
+    object-position: center;
 
-    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    border: 2px solid rgba(255,255,255,.5);
+
+}
+
+
+/* Profile information */
+
+.profile-info {
+
+    padding-right: 220px;
 
 }
 
@@ -236,62 +486,127 @@ nav a:hover {
 
     font-family: var(--serif);
 
-    color: var(--heading);
+    font-size: 34px;
 
-    font-size: 29px;
-
-    margin-bottom: 7px;
+    color: white;
 
     line-height: 1.5;
 
+    margin-bottom: 10px;
+
 }
 
-.designation {
+.profile-designation {
+
+    font-size: 19px;
+
+    margin-bottom: 8px;
+
+}
+
+.profile-institution {
 
     font-size: 15px;
 
-    color: var(--text);
+    line-height: 1.7;
 
-    margin-bottom: 4px;
-
-}
-
-.institution {
-
-    color: var(--muted);
-
-    font-size: 13px;
+    color: rgba(255,255,255,.92);
 
 }
+
+
+/* Contact links */
 
 .profile-links {
 
     display: flex;
 
-    gap: 17px;
-
     flex-wrap: wrap;
 
-    margin-top: 17px;
+    gap: 22px;
+
+    margin-top: 24px;
 
 }
 
 .profile-links a {
 
-    font-size: 12px;
+    color: white;
 
     font-weight: 600;
+
+    font-size: 14px;
+
+}
+
+.profile-links a:hover {
+
+    text-decoration: underline;
+
+    color: white;
 
 }
 
 
-/* =====================================
-   RESEARCH INTERESTS
-===================================== */
+/* Resume button */
 
-.research-interests {
+.resume-button {
 
-    padding: 25px 0;
+    position: absolute;
+
+    top: 25px;
+
+    right: 24px;
+
+    padding: 10px 19px;
+
+    border: 2px solid white;
+
+    border-radius: 3px;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: background .2s ease;
+
+}
+
+.resume-button:hover {
+
+    background: white;
+
+    color: var(--primary);
+
+    text-decoration: none;
+
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.container {
+
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 35px 24px 65px;
+
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section {
+
+    padding: 27px 0;
 
     border-bottom: 1px solid var(--border);
 
@@ -301,121 +616,84 @@ nav a:hover {
 
     font-family: var(--serif);
 
-    color: var(--navy);
-
-    font-size: 19px;
+    font-size: 24px;
 
     font-weight: 700;
 
-    margin-bottom: 15px;
+    color: var(--heading);
 
-}
+    margin-bottom: 22px;
 
-.interest-list {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 10px 28px;
-
-    list-style: none;
-
-}
-
-.interest-list li {
-
-    position: relative;
-
-    padding-left: 15px;
-
-    font-size: 13px;
-
-}
-
-.interest-list li::before {
-
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-
-    top: 11px;
-
-    width: 6px;
-
-    height: 6px;
-
-    background: var(--navy);
-
-    border-radius: 50%;
+    line-height: 1.5;
 
 }
 
 
-/* =====================================
-   CONTENT SECTIONS
-===================================== */
+/* =========================================
+   RESEARCH INTERESTS
+========================================= */
 
-section.content-section {
+.research-heading {
 
-    padding: 27px 0;
+    font-family: var(--sans);
 
-    border-bottom: 1px solid var(--border);
+    font-size: 25px;
 
-}
+    font-weight: 500;
 
-.content-section h2 {
+    color: #0068b7;
 
-    font-family: var(--serif);
+    letter-spacing: 1px;
 
-    font-size: 19px;
+    text-transform: uppercase;
 
-    color: var(--navy);
-
-    margin-bottom: 17px;
+    margin-bottom: 18px;
 
 }
 
-.content-section p {
+.research-text {
 
-    margin-bottom: 12px;
+    font-size: 17px;
 
-    text-align: justify;
+    line-height: 1.8;
+
+    color: var(--text);
 
 }
 
 
-/* =====================================
-   ACADEMIC ENTRIES
-===================================== */
+/* =========================================
+   EXPERIENCE
+========================================= */
 
-.entry {
+.experience-entry {
 
     display: grid;
 
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 70px minmax(0, 1fr);
 
-    gap: 17px;
+    gap: 22px;
 
-    margin-bottom: 23px;
+    align-items: center;
 
-    align-items: start;
+    margin-bottom: 27px;
 
 }
 
-.entry:last-child {
+.experience-entry:last-child {
 
     margin-bottom: 0;
 
 }
 
+
+/* Rounded logos */
+
 .entry-logo {
 
-    width: 42px;
+    width: 65px;
 
-    height: 42px;
+    height: 65px;
 
     display: flex;
 
@@ -427,23 +705,40 @@ section.content-section {
 
 .entry-logo img {
 
-    max-width: 100%;
+    width: 65px;
 
-    max-height: 100%;
+    height: 65px;
 
     object-fit: contain;
 
+    border-radius: 12px;
+
+    display: block;
+
 }
+
+
+/* Experience details */
 
 .entry-title {
 
-    color: var(--heading);
+    font-size: 17px;
 
     font-weight: 700;
 
-    font-size: 14px;
+    color: #252525;
 
     line-height: 1.6;
+
+}
+
+.entry-date {
+
+    color: var(--muted);
+
+    font-weight: 400;
+
+    white-space: nowrap;
 
 }
 
@@ -451,143 +746,269 @@ section.content-section {
 
     color: var(--muted);
 
-    font-size: 12px;
+    font-size: 14px;
 
     margin-top: 3px;
 
 }
 
-.date {
 
-    color: var(--muted);
+/* =========================================
+   PROJECT CARDS
+========================================= */
 
-    font-size: 12px;
+.projects-grid {
 
-    font-weight: 400;
+    display: grid;
 
-}
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    gap: 18px;
 
-/* =====================================
-   PROJECTS
-===================================== */
-
-.project {
-
-    margin-bottom: 22px;
-
-    padding-bottom: 18px;
-
-    border-bottom: 1px dashed var(--border);
+    margin-top: 15px;
 
 }
 
-.project:last-child {
+.project-card {
 
-    border-bottom: none;
+    min-width: 0;
 
-    padding-bottom: 0;
+    padding: 18px 20px;
+
+    border: 1px solid #dddddd;
+
+    border-top: 3px solid #d9e5ef;
+
+    border-radius: 6px;
+
+    background: white;
+
+    transition:
+
+        border-color .2s ease,
+
+        transform .2s ease,
+
+        box-shadow .2s ease;
 
 }
 
-.project h3 {
+.project-card:hover {
 
-    font-size: 14px;
+    border-color: var(--primary);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.07);
+
+}
+
+.project-card h3 {
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    margin-bottom: 8px;
 
     color: var(--heading);
 
-    margin-bottom: 5px;
+}
+
+.project-card h3 a {
+
+    color: inherit;
 
 }
 
-.project p {
+.project-card h3 a:hover {
+
+    color: var(--primary-dark);
+
+}
+
+.project-card p {
+
+    color: var(--muted);
 
     font-size: 13px;
 
-    margin: 0;
+    line-height: 1.7;
 
 }
 
 
-/* =====================================
+/* =========================================
    AWARDS
-===================================== */
+========================================= */
 
-.award {
+.awards-list {
 
-    margin-bottom: 20px;
-
-}
-
-.award:last-child {
-
-    margin-bottom: 0;
+    margin-top: 10px;
 
 }
 
-.award h3 {
-
-    font-size: 14px;
-
-    color: var(--heading);
-
-}
-
-.award-meta {
-
-    font-size: 12px;
-
-    color: var(--muted);
-
-    margin-bottom: 4px;
-
-}
-
-.award p {
-
-    font-size: 13px;
-
-    margin: 0;
-
-}
-
-
-/* =====================================
-   FOOTER
-===================================== */
-
-footer {
-
-    background: var(--navy-dark);
-
-    color: #dddddd;
-
-    padding: 20px 24px;
-
-    font-size: 12px;
-
-}
-
-.footer-inner {
-
-    max-width: var(--width);
-
-    margin: auto;
+.award-entry {
 
     display: flex;
 
     justify-content: space-between;
 
-    flex-wrap: wrap;
+    align-items: flex-start;
 
-    gap: 10px;
+    gap: 25px;
+
+    padding: 17px 0;
+
+    border-bottom: 2px solid #dddddd;
+
+}
+
+.award-entry:first-child {
+
+    padding-top: 5px;
+
+}
+
+.award-entry:last-child {
+
+    border-bottom: none;
+
+}
+
+.award-content {
+
+    flex: 1;
+
+}
+
+.award-title {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #252525;
+
+}
+
+.award-description {
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+    margin-top: 4px;
+
+    line-height: 1.6;
+
+}
+
+.award-date {
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    padding-top: 2px;
 
 }
 
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    border-top: 1px solid var(--border);
+
+    background: #f5f5f5;
+
+}
+
+.footer-inner {
+
+    max-width: var(--max-width);
+
+    margin: auto;
+
+    padding: 18px 24px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================
+   HIGH CONTRAST MODE
+========================================= */
+
+body.high-contrast {
+
+    --primary: #17365D;
+
+    --primary-dark: #17365D;
+
+    --heading: #000000;
+
+    --text: #000000;
+
+    --muted: #333333;
+
+    --border: #777777;
+
+}
+
+body.high-contrast .project-card {
+
+    border: 2px solid #333333;
+
+}
+
+body.high-contrast a {
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width: 950px) {
+
+    .header-inner {
+
+        flex-wrap: wrap;
+
+    }
+
+    .utility-toolbar {
+
+        margin-left: auto;
+
+    }
+
+    .main-nav ul {
+
+        gap: 20px;
+
+    }
+
+    .profile-info {
+
+        padding-right: 170px;
+
+    }
+
+}
+
 
 @media(max-width: 760px) {
 
@@ -599,91 +1020,191 @@ footer {
 
     }
 
-    nav ul {
+    .main-nav {
 
-        gap: 14px;
+        width: 100%;
+
+        overflow-x: auto;
 
     }
 
-    .profile {
+    .main-nav ul {
+
+        gap: 20px;
+
+        padding-bottom: 5px;
+
+    }
+
+    .utility-toolbar {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        justify-content: flex-end;
+
+    }
+
+    .profile-inner {
 
         grid-template-columns: 1fr;
 
-        gap: 20px;
+        gap: 22px;
+
+        padding: 65px 24px 35px;
 
     }
 
     .profile-photo {
 
-        width: 135px;
+        width: 140px;
 
-        height: 135px;
+        height: 150px;
+
+    }
+
+    .profile-info {
+
+        padding-right: 0;
 
     }
 
     .profile-info h1 {
 
-        font-size: 24px;
+        font-size: 27px;
+
+    }
+
+    .resume-button {
+
+        top: 15px;
+
+        right: 20px;
+
+        font-size: 12px;
+
+        padding: 7px 12px;
+
+    }
+
+    .projects-grid {
+
+        grid-template-columns: 1fr;
 
     }
 
 }
 
-@media(max-width: 420px) {
+
+@media(max-width: 480px) {
 
     .container {
 
-        padding: 25px 17px 50px;
+        padding: 22px 17px 45px;
 
     }
 
-    nav ul {
+    .main-nav ul {
 
-        gap: 10px 15px;
-
-    }
-
-    nav a {
-
-        font-size: 10px;
+        gap: 15px;
 
     }
 
-    .entry {
+    .main-nav a {
 
-        grid-template-columns: 35px 1fr;
-
-        gap: 12px;
+        font-size: 11px;
 
     }
 
-    .entry-logo {
+    .utility-toolbar {
 
-        width: 32px;
+        gap: 9px;
 
-        height: 32px;
+    }
+
+    .font-controls button {
+
+        font-size: 13px;
+
+    }
+
+    .language-control button {
+
+        font-size: 12px;
+
+    }
+
+    .profile-links {
+
+        gap: 15px;
+
+    }
+
+    .experience-entry {
+
+        grid-template-columns: 48px minmax(0, 1fr);
+
+        gap: 13px;
+
+    }
+
+    .entry-logo,
+    .entry-logo img {
+
+        width: 45px;
+
+        height: 45px;
+
+    }
+
+    .entry-title {
+
+        font-size: 14px;
+
+    }
+
+    .entry-sub {
+
+        font-size: 12px;
+
+    }
+
+    .award-entry {
+
+        gap: 10px;
+
+    }
+
+    .award-title {
+
+        font-size: 14px;
+
+    }
+
+    .award-date {
+
+        font-size: 12px;
 
     }
 
 }
 
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
-
-a:focus-visible {
-
-    outline: 2px solid #c6a15b;
-
-    outline-offset: 4px;
-
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media(prefers-reduced-motion: reduce) {
 
-    html {
-        scroll-behavior: auto;
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+
     }
 
 }
@@ -696,541 +1217,810 @@ a:focus-visible {
 <body>
 
 
-<!-- =====================================
-     HEADER
-===================================== -->
+<a href="#main-content" class="skip-link">
+Skip to content
+</a>
 
-<header>
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<header class="top-header">
 
 <div class="header-inner">
 
-    <a href="/" class="logo">Rachit Saini</a>
 
-    <nav aria-label="Main navigation">
+<nav class="main-nav" aria-label="Main navigation">
 
-        <ul>
+<ul>
 
-            <li><a href="#about">About</a></li>
+<li>
+<a href="#experience" data-en="Experience" data-hi="अनुभव">
+Experience
+</a>
+</li>
 
-            <li><a href="#research">Research</a></li>
+<li>
+<a href="#projects" data-en="Projects" data-hi="परियोजनाएँ">
+Projects
+</a>
+</li>
 
-            <li><a href="#experience">Experience</a></li>
+<li>
+<a href="https://blog.rachitsaini.com"
+target="_blank"
+rel="noopener noreferrer"
+data-en="Blog"
+data-hi="ब्लॉग">
+Blog
+</a>
+</li>
 
-            <li><a href="#projects">Projects</a></li>
+</ul>
 
-            <li><a href="#education">Education</a></li>
+</nav>
 
-            <li><a href="#awards">Awards</a></li>
 
-            <li>
-                <a href="https://www.dropbox.com/scl/fi/ud2m5q42iuwt9a2ihka0z/Rachit_Saini__Sample_.pdf?rlkey=9pibtfdaapz1d6aje5p65fn2t&st=ymlvp9g4&dl=0">
-                    Resume
-                </a>
-            </li>
+<!-- UTILITY TOOLBAR -->
 
-            <li>
-                <a href="https://blog.rachitsaini.com">
-                    Blog
-                </a>
-            </li>
+<div class="utility-toolbar">
 
-        </ul>
 
-    </nav>
+<!-- FONT SIZE -->
+
+<div class="font-controls">
+
+<button type="button"
+onclick="changeFont(-0.05)"
+aria-label="Decrease font size">
+A-
+</button>
+
+<button type="button"
+onclick="resetFont()"
+aria-label="Reset font size">
+A
+</button>
+
+<button type="button"
+onclick="changeFont(0.05)"
+aria-label="Increase font size">
+A+
+</button>
 
 </div>
+
+
+<!-- DISPLAY MODES -->
+
+<div class="display-controls">
+
+<button type="button"
+id="normalMode"
+class="active"
+onclick="setDisplayMode(false)"
+aria-label="Normal display">
+A
+</button>
+
+<button type="button"
+id="contrastMode"
+onclick="setDisplayMode(true)"
+aria-label="High contrast display">
+A
+</button>
+
+</div>
+
+
+<!-- LANGUAGE -->
+
+<div class="language-control">
+
+<button type="button"
+id="hindiButton"
+onclick="setLanguage('hi')">
+हिन्दी
+</button>
+
+<span>|</span>
+
+<button type="button"
+id="englishButton"
+class="active"
+onclick="setLanguage('en')">
+Eng
+</button>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<button type="button"
+class="search-button"
+onclick="toggleSearch()"
+aria-label="Search website">
+
+⌕
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<!-- SEARCH PANEL -->
+
+<div class="search-panel" id="searchPanel">
+
+<div class="search-inner">
+
+<input
+type="search"
+id="siteSearch"
+placeholder="Search this website..."
+aria-label="Search this website"
+>
+
+<button type="button" onclick="searchWebsite()">
+Search
+</button>
+
+<button type="button" onclick="clearSearch()">
+Clear
+</button>
+
+</div>
+
+</div>
+
 
 </header>
 
 
 
-<!-- =====================================
-     MAIN
-===================================== -->
+<!-- =========================================
+     PROFILE BANNER
+========================================= -->
 
-<main class="container">
+<section class="profile-banner">
+
+<div class="profile-inner">
 
 
-<!-- PROFILE -->
+<img
+src="RachitSaini-PP.png"
+alt="Portrait of Rachit Saini"
+class="profile-photo"
+width="190"
+height="210"
+>
 
-<div class="profile">
 
-    <img
-        src="RachitSaini-PP.png"
-        alt="Rachit Saini"
-        class="profile-photo"
-        width="175"
-        height="175"
-    >
+<div class="profile-info">
 
-    <div class="profile-info">
 
-        <h1>Rachit Saini</h1>
+<h1>Rachit Saini</h1>
 
-        <div class="designation">
-            Electrical Engineering Undergraduate
-        </div>
 
-        <div class="institution">
-            Department of Electrical & Instrumentation Engineering
-            <br>
-            Thapar Institute of Engineering & Technology,
-            Patiala, India
-        </div>
+<div class="profile-designation">
 
-        <div class="profile-links">
+Electrical Engineering Undergraduate
 
-            <a href="mailto:message@rachitsaini.com">Email</a>
+</div>
 
-            <a href="https://github.com/rachitsaini005">GitHub</a>
 
-            <a href="https://www.linkedin.com/in/-rachitsaini-/">LinkedIn</a>
+<div class="profile-institution">
 
-            <a href="https://orcid.org/0009-0007-2861-1638">ORCID</a>
+Department of Electrical &amp; Instrumentation Engineering
 
-        </div>
+<br>
 
-    </div>
+Thapar Institute of Engineering &amp; Technology,
+Patiala, India
+
+</div>
+
+
+<div class="profile-links">
+
+<a href="mailto:message@rachitsaini.com">
+Email
+</a>
+
+<a href="https://github.com/rachitsaini005"
+target="_blank"
+rel="noopener noreferrer">
+GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/-rachitsaini-/"
+target="_blank"
+rel="noopener noreferrer">
+LinkedIn
+</a>
+
+</div>
+
+
+</div>
+
+
+<a
+class="resume-button"
+href="https://www.dropbox.com/scl/fi/ud2m5q42iuwt9a2ihka0z/Rachit_Saini__Sample_.pdf?rlkey=9pibtfdaapz1d6aje5p65fn2t&amp;st=ymlvp9g4&amp;dl=0"
+target="_blank"
+rel="noopener noreferrer">
+
+Download Resume
+
+</a>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================= -->
+
+<main class="container" id="main-content">
+
+
+<!-- =========================================
+     RESEARCH INTERESTS
+========================================= -->
+
+<section class="section" id="research">
+
+<h2 class="research-heading"
+data-en="Research Interests"
+data-hi="शोध रुचियाँ">
+
+RESEARCH INTERESTS
+
+</h2>
+
+
+<p class="research-text">
+
+Analog and Mixed-Signal Integrated Circuit Design,
+VLSI and Semiconductor Electronics,
+RFIC and High-Frequency Circuit Design,
+Electronic Devices and Instrumentation,
+Machine Learning for Electronic Design Automation.
+
+</p>
+
+</section>
+
+
+
+<!-- =========================================
+     EXPERIENCE
+========================================= -->
+
+<section class="section" id="experience">
+
+<h2 class="section-heading"
+data-en="Experience"
+data-hi="अनुभव">
+
+Experience
+
+</h2>
+
+
+<!-- TIET -->
+
+<div class="experience-entry">
+
+
+<div class="entry-logo">
+
+<img
+src="logos/thapar-dept.png"
+alt="Thapar Institute logo"
+width="65"
+height="65"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
+
+</div>
+
+
+<div>
+
+<div class="entry-title">
+
+Research Assistant, ML-Enhanced Antenna Design
+
+<span class="entry-date">
+| Aug 2026–Present
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Electronics and Communication Engineering Department,
+Thapar Institute of Engineering &amp; Technology,
+Patiala, India
+
+</div>
+
+</div>
 
 </div>
 
 
 
-<!-- RESEARCH INTERESTS -->
+<!-- IIT JAMMU -->
 
-<section class="research-interests" id="research">
+<div class="experience-entry">
 
-    <h2 class="section-heading">
-        Research Interests
-    </h2>
 
-    <ul class="interest-list">
+<div class="entry-logo">
 
-        <li>Analog and Mixed-Signal Integrated Circuit Design</li>
+<img
+src="logos/iitjammu.png"
+alt="IIT Jammu logo"
+width="65"
+height="65"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
 
-        <li>VLSI and Semiconductor Electronics</li>
+</div>
 
-        <li>RFIC and High-Frequency Circuit Design</li>
 
-        <li>Electronic Devices and Instrumentation</li>
+<div>
 
-        <li>Machine Learning for Electronic Design Automation</li>
+<div class="entry-title">
 
-    </ul>
+Research Intern, RFIC &amp; Analog Design
+
+<span class="entry-date">
+| May 2026–Jul 2026
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Indian Institute of Technology Jammu, India
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- SOLVERMINDS -->
+
+<div class="experience-entry">
+
+
+<div class="entry-logo">
+
+<img
+src="logos/solverminds.png"
+alt="Solverminds logo"
+width="65"
+height="65"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
+
+</div>
+
+
+<div>
+
+<div class="entry-title">
+
+Research Intern, Optimization Techniques
+
+<span class="entry-date">
+| Mar 2025–Aug 2025
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Solverminds Solutions &amp; Technologies,
+Chennai, India
+
+</div>
+
+</div>
+
+</div>
+
 
 </section>
 
 
 
-<!-- ABOUT -->
+<!-- =========================================
+     PROJECTS
+========================================= -->
 
-<section class="content-section" id="about">
+<section class="section" id="projects">
 
-    <h2>About</h2>
+<h2 class="section-heading"
+data-en="Selected Projects"
+data-hi="प्रमुख परियोजनाएँ">
 
-    <p>
-        I am a final-year Electrical Engineering undergraduate at
-        Thapar Institute of Engineering & Technology, Patiala,
-        India, with an academic and research interest in
-        semiconductor electronics, integrated circuit design
-        and electronic systems.
-    </p>
+Selected Projects
 
-    <p>
-        My technical experience spans analog circuit design,
-        RF integrated circuits, semiconductor devices,
-        embedded systems and digital circuit design.
-        I have worked on circuit simulation, device
-        characterization, electromagnetic modelling and
-        hardware implementation through academic projects
-        and research internships.
-    </p>
+</h2>
 
-    <p>
-        My research experience includes the design and
-        simulation of a 130 GHz SiGe cascode low-noise
-        amplifier at IIT Jammu and ongoing research on
-        machine-learning-enhanced antenna design at
-        Thapar Institute.
-    </p>
+
+<div class="projects-grid">
+
+
+<!-- PROJECT 1 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/lna-130ghz-open-source"
+target="_blank"
+rel="noopener noreferrer">
+
+130 GHz SiGe Cascode Low-Noise Amplifier
+
+</a>
+
+</h3>
+
+<p>
+
+Designed a 130 GHz cascode LNA using the IHP SG13G2
+SiGe BiCMOS process, incorporating S-parameter,
+noise and stability analysis, electromagnetic
+modelling of on-chip inductors, and automated
+GDS layout generation.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 2 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/ulc303-project-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+6T SRAM Cell Design and Characterization
+
+</a>
+
+</h3>
+
+<p>
+
+Designed and simulated a 6T SRAM cell using 45 nm CMOS
+predictive technology models, investigating transient
+response, read/write behaviour, static noise margin
+and power characteristics.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 3 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/elcactivity-amplifier-inverter-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Class-D Audio Amplifier and MOSFET Inverter
+
+</a>
+
+</h3>
+
+<p>
+
+Developed a PWM-based Class-D audio amplifier and
+single-phase MOSFET inverter, involving switching
+circuit design, SPWM generation, waveform analysis
+and harmonic distortion evaluation.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 4 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/uee513-project-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Inductor Design and Boost Converter
+
+</a>
+
+</h3>
+
+<p>
+
+Investigated inductor design and developed a DC-DC
+boost converter, covering magnetic component
+calculations, converter modelling and closed-loop
+voltage regulation.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 5 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/ues301-majorproject-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Automated Irrigation System
+
+</a>
+
+</h3>
+
+<p>
+
+Developed an embedded irrigation controller integrating
+soil-moisture and environmental sensors with relay-based
+pump control for automated monitoring and water management.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 6 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/uee511-project-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Virtual Sensing and Air Quality Prediction
+
+</a>
+
+</h3>
+
+<p>
+
+Developed an IoT-based environmental monitoring system
+integrating gas and temperature-humidity sensors with
+machine-learning-based virtual sensing and air quality prediction.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 7 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/uta030-project-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Line-Following Buggy and Signal Detection
+
+</a>
+
+</h3>
+
+<p>
+
+Developed an embedded robotic platform integrating
+infrared sensing, custom PCB circuitry and PWM-based
+signal communication for line-following navigation
+and signal detection.
+
+</p>
+
+</article>
+
+
+
+<!-- PROJECT 8 -->
+
+<article class="project-card">
+
+<h3>
+
+<a href="https://github.com/rachitsaini005/ulc601-project-tiet"
+target="_blank"
+rel="noopener noreferrer">
+
+Transmission Line Fault Detection Using PMU Data
+
+</a>
+
+</h3>
+
+<p>
+
+Implemented a machine-learning framework for
+transmission-line fault classification using PMU
+measurements, incorporating Random Forest
+classification and SHAP-based explainability.
+
+</p>
+
+</article>
+
+
+</div>
 
 </section>
 
 
 
-<!-- EDUCATION -->
+<!-- =========================================
+     AWARDS
+========================================= -->
 
-<section class="content-section" id="education">
+<section class="section" id="awards">
 
-    <h2>Education</h2>
+<h2 class="section-heading"
+data-en="Awards"
+data-hi="पुरस्कार">
 
+Awards
 
-    <div class="entry">
+</h2>
 
-        <div class="entry-logo">
-            <img src="logos/tiet.png" alt="TIET">
-        </div>
 
-        <div>
+<div class="awards-list">
 
-            <div class="entry-title">
-                Bachelor of Engineering, Electrical Engineering
-                <span class="date">| 2023–2027</span>
-            </div>
 
-            <div class="entry-sub">
-                Thapar Institute of Engineering & Technology,
-                Patiala, India
-            </div>
+<!-- AWARD 1 -->
 
-        </div>
+<div class="award-entry">
 
-    </div>
+<div class="award-content">
 
+<div class="award-title">
 
-    <div class="entry">
+RISE-UP Research Scholarship
 
-        <div class="entry-logo">
-            <img src="logos/sri-chaitanya.png" alt="Sri Chaitanya">
-        </div>
+</div>
 
-        <div>
+<div class="award-description">
 
-            <div class="entry-title">
-                Class XII (AISSCE)
-                <span class="date">| 2023</span>
-            </div>
+Research scholarship awarded by IIT Jammu under
+the RISE-UP programme.
 
-            <div class="entry-sub">
-                Sri Chaitanya Techno School,
-                Dehradun, India
-            </div>
+</div>
 
-        </div>
+</div>
 
-    </div>
+<div class="award-date">
 
+July 2026
 
-    <div class="entry">
+</div>
 
-        <div class="entry-logo">
-            <img src="logos/kv-fri.png" alt="Kendriya Vidyalaya">
-        </div>
+</div>
 
-        <div>
 
-            <div class="entry-title">
-                Class X (AISSE)
-                <span class="date">| 2021</span>
-            </div>
 
-            <div class="entry-sub">
-                Kendriya Vidyalaya, Forest Research Institute,
-                Dehradun, India
-            </div>
+<!-- AWARD 2 -->
 
-        </div>
+<div class="award-entry">
 
-    </div>
+<div class="award-content">
 
-</section>
+<div class="award-title">
 
+All India Merit List – CBSE Class X (AISSE)
 
+</div>
 
-<!-- EXPERIENCE -->
+<div class="award-description">
 
-<section class="content-section" id="experience">
+School valedictorian, earning a place on the
+All India Merit List and receiving a scholarship
+from Kendriya Vidyalaya Sangathan.
 
-    <h2>Research Experience</h2>
+</div>
 
+</div>
 
-    <div class="entry">
+<div class="award-date">
 
-        <div class="entry-logo">
-            <img src="logos/thapar-dept.png" alt="TIET">
-        </div>
+August 2021
 
-        <div>
+</div>
 
-            <div class="entry-title">
-                Research Assistant, ML-Enhanced Antenna Design
-                <span class="date">| Aug 2026–Present</span>
-            </div>
+</div>
 
-            <div class="entry-sub">
-                Electronics and Communication Engineering Department,
-                Thapar Institute of Engineering & Technology,
-                Patiala, India
-            </div>
 
-        </div>
 
-    </div>
+<!-- AWARD 3 -->
 
+<div class="award-entry">
 
-    <div class="entry">
+<div class="award-content">
 
-        <div class="entry-logo">
-            <img src="logos/iitjammu.png" alt="IIT Jammu">
-        </div>
+<div class="award-title">
 
-        <div>
+National Children's Science Congress (NCSC)
 
-            <div class="entry-title">
-                Research Intern, RFIC & Analog Design
-                <span class="date">| May 2026–Jul 2026</span>
-            </div>
+</div>
 
-            <div class="entry-sub">
-                Indian Institute of Technology Jammu, India
-            </div>
+<div class="award-description">
 
-        </div>
+Secured first place among 90 projects at the KVS
+Regional Meet and advanced to the National Meet,
+representing Uttarakhand as part of a merit-selected
+13-member team.
 
-    </div>
+</div>
 
+</div>
 
-    <div class="entry">
+<div class="award-date">
 
-        <div class="entry-logo">
-            <img src="logos/solverminds.png" alt="Solverminds">
-        </div>
+September 2018
 
-        <div>
+</div>
 
-            <div class="entry-title">
-                Research Intern, Optimization Techniques
-                <span class="date">| Mar 2025–Aug 2025</span>
-            </div>
+</div>
 
-            <div class="entry-sub">
-                Solverminds Solutions & Technologies,
-                Chennai, India
-            </div>
 
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- PROJECTS -->
-
-<section class="content-section" id="projects">
-
-    <h2>Selected Projects</h2>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/lna-130ghz-open-source">
-                130 GHz SiGe Cascode Low-Noise Amplifier
-            </a>
-        </h3>
-
-        <p>
-            Designed a 130 GHz cascode LNA using the IHP SG13G2
-            SiGe BiCMOS process, incorporating S-parameter,
-            noise and stability analysis, electromagnetic
-            modelling of on-chip inductors and automated
-            GDS layout generation.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/ulc303-project-tiet">
-                6T SRAM Cell Design and Characterization
-            </a>
-        </h3>
-
-        <p>
-            Designed and simulated a 6T SRAM cell using
-            45 nm CMOS predictive technology models,
-            investigating transient response, read/write
-            behaviour, static noise margin and power
-            characteristics.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/elcactivity-amplifier-inverter-tiet">
-                Class-D Audio Amplifier and MOSFET Inverter
-            </a>
-        </h3>
-
-        <p>
-            Developed a PWM-based Class-D audio amplifier
-            and single-phase MOSFET inverter, involving
-            switching circuit design, SPWM generation,
-            waveform analysis and harmonic distortion
-            evaluation.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/uee513-project-tiet">
-                Inductor Design and Boost Converter
-            </a>
-        </h3>
-
-        <p>
-            Investigated inductor design and developed
-            a DC-DC boost converter, covering magnetic
-            component calculations, converter modelling
-            and closed-loop voltage regulation.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/ues301-majorproject-tiet">
-                Automated Irrigation System
-            </a>
-        </h3>
-
-        <p>
-            Developed an embedded irrigation controller
-            integrating soil-moisture and environmental
-            sensors with relay-based pump control.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/uee511-project-tiet">
-                Virtual Sensing and Air Quality Prediction
-            </a>
-        </h3>
-
-        <p>
-            Developed an IoT-based environmental monitoring
-            system integrating gas and temperature-humidity
-            sensors with machine-learning-based virtual
-            sensing and air quality prediction.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/uta030-project-tiet">
-                Line-Following Buggy and Signal Detection
-            </a>
-        </h3>
-
-        <p>
-            Developed an embedded robotic platform integrating
-            infrared sensing, custom PCB circuitry and
-            PWM-based signal communication.
-        </p>
-
-    </div>
-
-
-    <div class="project">
-
-        <h3>
-            <a href="https://github.com/rachitsaini005/ulc601-project-tiet">
-                Transmission Line Fault Detection Using PMU Data
-            </a>
-        </h3>
-
-        <p>
-            Implemented a machine-learning framework for
-            transmission-line fault classification using
-            PMU measurements, incorporating Random Forest
-            classification and SHAP-based explainability.
-        </p>
-
-    </div>
-
-</section>
-
-
-
-<!-- AWARDS -->
-
-<section class="content-section" id="awards">
-
-    <h2>Awards & Achievements</h2>
-
-
-    <div class="award">
-
-        <h3>RISE-UP Research Scholarship</h3>
-
-        <div class="award-meta">
-            Indian Institute of Technology Jammu | July 2026
-        </div>
-
-        <p>
-            Research scholarship awarded by IIT Jammu
-            under the RISE-UP programme.
-        </p>
-
-    </div>
-
-
-    <div class="award">
-
-        <h3>
-            All India Merit List – CBSE Class X (AISSE)
-        </h3>
-
-        <div class="award-meta">
-            Kendriya Vidyalaya Sangathan | August 2021
-        </div>
-
-        <p>
-            School valedictorian, earning a place on the
-            All India Merit List and receiving a scholarship
-            from KVS.
-        </p>
-
-    </div>
-
-
-    <div class="award">
-
-        <h3>
-            National Children's Science Congress (NCSC)
-        </h3>
-
-        <div class="award-meta">
-            Department of Science & Technology | September 2018
-        </div>
-
-        <p>
-            Secured first place among 90 projects at the
-            KVS Regional Meet and advanced to the National
-            Meet, representing Uttarakhand as part of a
-            merit-selected 13-member team.
-        </p>
-
-    </div>
+</div>
 
 </section>
 
@@ -1239,23 +2029,213 @@ a:focus-visible {
 
 
 
-<!-- FOOTER -->
+<!-- =========================================
+     FOOTER
+========================================= -->
 
 <footer>
 
-    <div class="footer-inner">
+<div class="footer-inner">
 
-        <div>
-            © 2026 Rachit Saini. All rights reserved.
-        </div>
+© 2026 Rachit Saini.
 
-        <div>
-            Electrical Engineering | TIET, Patiala
-        </div>
-
-    </div>
+</div>
 
 </footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+/* =========================================
+   FONT SIZE
+========================================= */
+
+let currentFontScale = 1;
+
+function changeFont(amount) {
+
+    currentFontScale += amount;
+
+    currentFontScale = Math.max(
+        0.85,
+        Math.min(1.25, currentFontScale)
+    );
+
+    document.documentElement.style.setProperty(
+        '--font-scale',
+        currentFontScale
+    );
+
+}
+
+
+function resetFont() {
+
+    currentFontScale = 1;
+
+    document.documentElement.style.setProperty(
+        '--font-scale',
+        1
+    );
+
+}
+
+
+
+/* =========================================
+   DISPLAY MODE
+========================================= */
+
+function setDisplayMode(highContrast) {
+
+    document.body.classList.toggle(
+        'high-contrast',
+        highContrast
+    );
+
+    document.getElementById('normalMode')
+        .classList.toggle('active', !highContrast);
+
+    document.getElementById('contrastMode')
+        .classList.toggle('active', highContrast);
+
+}
+
+
+
+/* =========================================
+   LANGUAGE
+========================================= */
+
+function setLanguage(language) {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll('[data-en]')
+        .forEach(element => {
+
+            element.textContent =
+                element.dataset[language];
+
+        });
+
+    document.getElementById('hindiButton')
+        .classList.toggle('active', language === 'hi');
+
+    document.getElementById('englishButton')
+        .classList.toggle('active', language === 'en');
+
+}
+
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+function toggleSearch() {
+
+    const panel = document.getElementById('searchPanel');
+
+    panel.classList.toggle('open');
+
+    if (panel.classList.contains('open')) {
+
+        document.getElementById('siteSearch').focus();
+
+    }
+
+}
+
+
+function searchWebsite() {
+
+    const query = document.getElementById('siteSearch')
+        .value.trim();
+
+    if (!query) return;
+
+    const searchableContent = document.getElementById('main-content');
+
+    const walker = document.createTreeWalker(
+        searchableContent,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const normalizedQuery = query.toLowerCase();
+
+    let match = null;
+
+    while (walker.nextNode()) {
+
+        const node = walker.currentNode;
+
+        if (
+            node.textContent.toLowerCase()
+                .includes(normalizedQuery)
+        ) {
+
+            match = node;
+
+            break;
+
+        }
+
+    }
+
+    if (match) {
+
+        match.parentElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+        match.parentElement.style.outline =
+            '2px solid var(--primary)';
+
+        setTimeout(() => {
+
+            match.parentElement.style.outline = '';
+
+        }, 2500);
+
+    } else {
+
+        alert('No matching content found.');
+
+    }
+
+}
+
+
+function clearSearch() {
+
+    document.getElementById('siteSearch').value = '';
+
+    document.getElementById('siteSearch').focus();
+
+}
+
+
+document.getElementById('siteSearch')
+    .addEventListener('keydown', function(event) {
+
+        if (event.key === 'Enter') {
+
+            searchWebsite();
+
+        }
+
+    });
+
+
+</script>
 
 
 </body>
