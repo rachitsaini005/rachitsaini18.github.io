@@ -2,24 +2,20 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Rachit Saini | Electrical Engineering</title>
 
-<meta name="description"
-content="Academic and research profile of Rachit Saini, Electrical Engineering undergraduate at Thapar Institute of Engineering and Technology.">
+<meta name="description" content="Academic and research profile of Rachit Saini, Electrical Engineering undergraduate at Thapar Institute of Engineering and Technology.">
 
 <link rel="canonical" href="https://rachitsaini.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rachitsaini.com/">
 <meta property="og:title" content="Rachit Saini">
-<meta property="og:description"
-content="Electrical Engineering undergraduate, researcher in integrated circuits and semiconductor electronics.">
-<meta property="og:image"
-content="https://rachitsaini.com/RachitSaini-PP.png">
+<meta property="og:description" content="Electrical Engineering undergraduate and researcher in integrated circuits and semiconductor electronics.">
+<meta property="og:image" content="https://rachitsaini.com/RachitSaini-PP.png">
 
 <meta name="twitter:card" content="summary">
 
@@ -28,8 +24,7 @@ content="https://rachitsaini.com/RachitSaini-PP.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap"
-rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
 <style>
@@ -48,14 +43,12 @@ rel="stylesheet">
     --muted: #777777;
 
     --border: #dddddd;
-    --light: #f5f7fa;
-
     --white: #ffffff;
 
     --serif: 'Libre Baskerville', Georgia, serif;
     --sans: 'Open Sans', Arial, sans-serif;
 
-    --font-scale: 1;
+    --scale: 0.45;
 
     --max-width: 1250px;
 
@@ -81,7 +74,7 @@ html {
 
     scroll-behavior: smooth;
 
-    scroll-padding-top: 100px;
+    scroll-padding-top: 80px;
 
 }
 
@@ -89,7 +82,7 @@ body {
 
     font-family: var(--sans);
 
-    font-size: calc(15px * var(--font-scale));
+    font-size: calc(15px * var(--scale));
 
     line-height: 1.75;
 
@@ -157,7 +150,7 @@ input {
 
 
 /* =========================================
-   TOP NAVIGATION + TOOLBAR
+   HEADER AND NAVIGATION
 ========================================= */
 
 .top-header {
@@ -205,7 +198,7 @@ input {
 
     color: white;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--scale));
 
     font-weight: 700;
 
@@ -244,7 +237,17 @@ input {
 
 }
 
-.utility-toolbar button {
+.language-control {
+
+    color: white;
+
+    font-size: calc(14px * var(--scale));
+
+    font-weight: 600;
+
+}
+
+.search-button {
 
     border: none;
 
@@ -252,107 +255,9 @@ input {
 
     color: white;
 
+    font-size: calc(25px * var(--scale));
+
     cursor: pointer;
-
-}
-
-
-/* Font size */
-
-.font-controls {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 7px;
-
-}
-
-.font-controls button {
-
-    font-size: 15px;
-
-    padding: 3px;
-
-}
-
-.font-controls button:hover {
-
-    text-decoration: underline;
-
-}
-
-
-/* Display modes */
-
-.display-controls {
-
-    display: flex;
-
-    gap: 5px;
-
-}
-
-.display-controls button {
-
-    width: 32px;
-
-    height: 34px;
-
-    border: 2px solid white;
-
-    border-radius: 4px;
-
-    font-weight: 700;
-
-    font-size: 18px;
-
-}
-
-.display-controls button.active {
-
-    background: white;
-
-    color: var(--primary);
-
-}
-
-
-/* Language */
-
-.language-control {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 5px;
-
-    white-space: nowrap;
-
-}
-
-.language-control button {
-
-    font-size: 14px;
-
-}
-
-.language-control button.active {
-
-    font-weight: 700;
-
-    text-decoration: underline;
-
-}
-
-
-/* Search */
-
-.search-button {
-
-    font-size: 25px;
 
     padding: 0 5px;
 
@@ -401,6 +306,8 @@ input {
 
     border-radius: 4px;
 
+    font-size: calc(14px * var(--scale));
+
 }
 
 .search-inner button {
@@ -417,6 +324,8 @@ input {
 
     cursor: pointer;
 
+    font-size: calc(14px * var(--scale));
+
 }
 
 
@@ -430,7 +339,7 @@ input {
 
     color: white;
 
-    min-height: 330px;
+    min-height: calc(330px * var(--scale));
 
 }
 
@@ -440,13 +349,15 @@ input {
 
     margin: auto;
 
-    padding: 45px 24px;
+    padding: calc(45px * var(--scale)) 24px;
 
     display: grid;
 
-    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-columns:
+        calc(210px * var(--scale))
+        minmax(0, 1fr);
 
-    gap: 40px;
+    gap: calc(40px * var(--scale));
 
     align-items: center;
 
@@ -459,9 +370,9 @@ input {
 
 .profile-photo {
 
-    width: 190px;
+    width: calc(190px * var(--scale));
 
-    height: 210px;
+    height: calc(210px * var(--scale));
 
     object-fit: cover;
 
@@ -478,7 +389,7 @@ input {
 
 .profile-info {
 
-    padding-right: 220px;
+    padding-right: calc(220px * var(--scale));
 
 }
 
@@ -486,7 +397,7 @@ input {
 
     font-family: var(--serif);
 
-    font-size: 34px;
+    font-size: calc(34px * var(--scale));
 
     color: white;
 
@@ -498,7 +409,7 @@ input {
 
 .profile-designation {
 
-    font-size: 19px;
+    font-size: calc(19px * var(--scale));
 
     margin-bottom: 8px;
 
@@ -506,7 +417,7 @@ input {
 
 .profile-institution {
 
-    font-size: 15px;
+    font-size: calc(15px * var(--scale));
 
     line-height: 1.7;
 
@@ -535,7 +446,7 @@ input {
 
     font-weight: 600;
 
-    font-size: 14px;
+    font-size: calc(14px * var(--scale));
 
 }
 
@@ -554,11 +465,12 @@ input {
 
     position: absolute;
 
-    top: 25px;
+    top: calc(25px * var(--scale));
 
     right: 24px;
 
-    padding: 10px 19px;
+    padding: calc(10px * var(--scale))
+             calc(19px * var(--scale));
 
     border: 2px solid white;
 
@@ -566,7 +478,7 @@ input {
 
     color: white;
 
-    font-size: 15px;
+    font-size: calc(15px * var(--scale));
 
     font-weight: 500;
 
@@ -595,18 +507,14 @@ input {
 
     margin: auto;
 
-    padding: 35px 24px 65px;
+    padding: calc(35px * var(--scale)) 24px
+             calc(65px * var(--scale));
 
 }
 
-
-/* =========================================
-   SECTION HEADINGS
-========================================= */
-
 .section {
 
-    padding: 27px 0;
+    padding: calc(27px * var(--scale)) 0;
 
     border-bottom: 1px solid var(--border);
 
@@ -616,13 +524,13 @@ input {
 
     font-family: var(--serif);
 
-    font-size: 24px;
+    font-size: calc(24px * var(--scale));
 
     font-weight: 700;
 
     color: var(--heading);
 
-    margin-bottom: 22px;
+    margin-bottom: calc(22px * var(--scale));
 
     line-height: 1.5;
 
@@ -637,7 +545,7 @@ input {
 
     font-family: var(--sans);
 
-    font-size: 25px;
+    font-size: calc(25px * var(--scale));
 
     font-weight: 500;
 
@@ -647,13 +555,13 @@ input {
 
     text-transform: uppercase;
 
-    margin-bottom: 18px;
+    margin-bottom: calc(18px * var(--scale));
 
 }
 
 .research-text {
 
-    font-size: 17px;
+    font-size: calc(17px * var(--scale));
 
     line-height: 1.8;
 
@@ -663,23 +571,27 @@ input {
 
 
 /* =========================================
-   EXPERIENCE
+   EDUCATION AND EXPERIENCE
 ========================================= */
 
+.education-entry,
 .experience-entry {
 
     display: grid;
 
-    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-columns:
+        calc(70px * var(--scale))
+        minmax(0, 1fr);
 
-    gap: 22px;
+    gap: calc(22px * var(--scale));
 
     align-items: center;
 
-    margin-bottom: 27px;
+    margin-bottom: calc(27px * var(--scale));
 
 }
 
+.education-entry:last-child,
 .experience-entry:last-child {
 
     margin-bottom: 0;
@@ -687,13 +599,13 @@ input {
 }
 
 
-/* Rounded logos */
+/* Institution logos */
 
 .entry-logo {
 
-    width: 65px;
+    width: calc(65px * var(--scale));
 
-    height: 65px;
+    height: calc(65px * var(--scale));
 
     display: flex;
 
@@ -705,9 +617,9 @@ input {
 
 .entry-logo img {
 
-    width: 65px;
+    width: calc(65px * var(--scale));
 
-    height: 65px;
+    height: calc(65px * var(--scale));
 
     object-fit: contain;
 
@@ -718,11 +630,11 @@ input {
 }
 
 
-/* Experience details */
+/* Entry details */
 
 .entry-title {
 
-    font-size: 17px;
+    font-size: calc(17px * var(--scale));
 
     font-weight: 700;
 
@@ -746,7 +658,7 @@ input {
 
     color: var(--muted);
 
-    font-size: 14px;
+    font-size: calc(14px * var(--scale));
 
     margin-top: 3px;
 
@@ -763,9 +675,9 @@ input {
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 18px;
+    gap: calc(18px * var(--scale));
 
-    margin-top: 15px;
+    margin-top: calc(15px * var(--scale));
 
 }
 
@@ -773,7 +685,8 @@ input {
 
     min-width: 0;
 
-    padding: 18px 20px;
+    padding: calc(18px * var(--scale))
+             calc(20px * var(--scale));
 
     border: 1px solid #dddddd;
 
@@ -805,11 +718,11 @@ input {
 
 .project-card h3 {
 
-    font-size: 15px;
+    font-size: calc(15px * var(--scale));
 
     line-height: 1.5;
 
-    margin-bottom: 8px;
+    margin-bottom: calc(8px * var(--scale));
 
     color: var(--heading);
 
@@ -831,88 +744,9 @@ input {
 
     color: var(--muted);
 
-    font-size: 13px;
+    font-size: calc(13px * var(--scale));
 
     line-height: 1.7;
-
-}
-
-
-/* =========================================
-   AWARDS
-========================================= */
-
-.awards-list {
-
-    margin-top: 10px;
-
-}
-
-.award-entry {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: flex-start;
-
-    gap: 25px;
-
-    padding: 17px 0;
-
-    border-bottom: 2px solid #dddddd;
-
-}
-
-.award-entry:first-child {
-
-    padding-top: 5px;
-
-}
-
-.award-entry:last-child {
-
-    border-bottom: none;
-
-}
-
-.award-content {
-
-    flex: 1;
-
-}
-
-.award-title {
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    color: #252525;
-
-}
-
-.award-description {
-
-    font-size: 14px;
-
-    color: var(--muted);
-
-    margin-top: 4px;
-
-    line-height: 1.6;
-
-}
-
-.award-date {
-
-    color: var(--text);
-
-    font-size: 14px;
-
-    white-space: nowrap;
-
-    padding-top: 2px;
 
 }
 
@@ -935,44 +769,11 @@ footer {
 
     margin: auto;
 
-    padding: 18px 24px;
+    padding: calc(18px * var(--scale)) 24px;
 
-    font-size: 13px;
+    font-size: calc(13px * var(--scale));
 
     color: var(--muted);
-
-}
-
-
-/* =========================================
-   HIGH CONTRAST MODE
-========================================= */
-
-body.high-contrast {
-
-    --primary: #17365D;
-
-    --primary-dark: #17365D;
-
-    --heading: #000000;
-
-    --text: #000000;
-
-    --muted: #333333;
-
-    --border: #777777;
-
-}
-
-body.high-contrast .project-card {
-
-    border: 2px solid #333333;
-
-}
-
-body.high-contrast a {
-
-    text-decoration: underline;
 
 }
 
@@ -998,12 +799,6 @@ body.high-contrast a {
     .main-nav ul {
 
         gap: 20px;
-
-    }
-
-    .profile-info {
-
-        padding-right: 170px;
 
     }
 
@@ -1050,17 +845,10 @@ body.high-contrast a {
 
         grid-template-columns: 1fr;
 
-        gap: 22px;
+        gap: calc(22px * var(--scale));
 
-        padding: 65px 24px 35px;
-
-    }
-
-    .profile-photo {
-
-        width: 140px;
-
-        height: 150px;
+        padding: calc(65px * var(--scale)) 24px
+                 calc(35px * var(--scale));
 
     }
 
@@ -1070,21 +858,11 @@ body.high-contrast a {
 
     }
 
-    .profile-info h1 {
-
-        font-size: 27px;
-
-    }
-
     .resume-button {
 
         top: 15px;
 
         right: 20px;
-
-        font-size: 12px;
-
-        padding: 7px 12px;
 
     }
 
@@ -1101,7 +879,8 @@ body.high-contrast a {
 
     .container {
 
-        padding: 22px 17px 45px;
+        padding: calc(22px * var(--scale)) 17px
+                 calc(45px * var(--scale));
 
     }
 
@@ -1111,80 +890,14 @@ body.high-contrast a {
 
     }
 
-    .main-nav a {
+    .experience-entry,
+    .education-entry {
 
-        font-size: 11px;
+        grid-template-columns:
+            calc(48px * var(--scale))
+            minmax(0, 1fr);
 
-    }
-
-    .utility-toolbar {
-
-        gap: 9px;
-
-    }
-
-    .font-controls button {
-
-        font-size: 13px;
-
-    }
-
-    .language-control button {
-
-        font-size: 12px;
-
-    }
-
-    .profile-links {
-
-        gap: 15px;
-
-    }
-
-    .experience-entry {
-
-        grid-template-columns: 48px minmax(0, 1fr);
-
-        gap: 13px;
-
-    }
-
-    .entry-logo,
-    .entry-logo img {
-
-        width: 45px;
-
-        height: 45px;
-
-    }
-
-    .entry-title {
-
-        font-size: 14px;
-
-    }
-
-    .entry-sub {
-
-        font-size: 12px;
-
-    }
-
-    .award-entry {
-
-        gap: 10px;
-
-    }
-
-    .award-title {
-
-        font-size: 14px;
-
-    }
-
-    .award-date {
-
-        font-size: 12px;
+        gap: calc(13px * var(--scale));
 
     }
 
@@ -1192,8 +905,18 @@ body.high-contrast a {
 
 
 /* =========================================
-   REDUCED MOTION
+   ACCESSIBILITY
 ========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--primary-dark);
+
+    outline-offset: 4px;
+
+}
 
 @media(prefers-reduced-motion: reduce) {
 
@@ -1236,23 +959,21 @@ Skip to content
 <ul>
 
 <li>
-<a href="#experience" data-en="Experience" data-hi="अनुभव">
-Experience
-</a>
+<a href="#education">Education</a>
 </li>
 
 <li>
-<a href="#projects" data-en="Projects" data-hi="परियोजनाएँ">
-Projects
-</a>
+<a href="#experience">Experience</a>
+</li>
+
+<li>
+<a href="#projects">Projects</a>
 </li>
 
 <li>
 <a href="https://blog.rachitsaini.com"
 target="_blank"
-rel="noopener noreferrer"
-data-en="Blog"
-data-hi="ब्लॉग">
+rel="noopener noreferrer">
 Blog
 </a>
 </li>
@@ -1262,93 +983,24 @@ Blog
 </nav>
 
 
-<!-- UTILITY TOOLBAR -->
-
 <div class="utility-toolbar">
 
-
-<!-- FONT SIZE -->
-
-<div class="font-controls">
-
-<button type="button"
-onclick="changeFont(-0.05)"
-aria-label="Decrease font size">
-A-
-</button>
-
-<button type="button"
-onclick="resetFont()"
-aria-label="Reset font size">
-A
-</button>
-
-<button type="button"
-onclick="changeFont(0.05)"
-aria-label="Increase font size">
-A+
-</button>
-
-</div>
-
-
-<!-- DISPLAY MODES -->
-
-<div class="display-controls">
-
-<button type="button"
-id="normalMode"
-class="active"
-onclick="setDisplayMode(false)"
-aria-label="Normal display">
-A
-</button>
-
-<button type="button"
-id="contrastMode"
-onclick="setDisplayMode(true)"
-aria-label="High contrast display">
-A
-</button>
-
-</div>
-
-
-<!-- LANGUAGE -->
-
 <div class="language-control">
-
-<button type="button"
-id="hindiButton"
-onclick="setLanguage('hi')">
-हिन्दी
-</button>
-
-<span>|</span>
-
-<button type="button"
-id="englishButton"
-class="active"
-onclick="setLanguage('en')">
 Eng
-</button>
-
 </div>
 
-
-<!-- SEARCH -->
-
-<button type="button"
+<button
+type="button"
 class="search-button"
 onclick="toggleSearch()"
 aria-label="Search website">
 
-⌕
+⌕ 
 
 </button>
 
-
 </div>
+
 
 </div>
 
@@ -1363,8 +1015,7 @@ aria-label="Search website">
 type="search"
 id="siteSearch"
 placeholder="Search this website..."
-aria-label="Search this website"
->
+aria-label="Search this website">
 
 <button type="button" onclick="searchWebsite()">
 Search
@@ -1377,7 +1028,6 @@ Clear
 </div>
 
 </div>
-
 
 </header>
 
@@ -1396,9 +1046,8 @@ Clear
 src="RachitSaini-PP.png"
 alt="Portrait of Rachit Saini"
 class="profile-photo"
-width="190"
-height="210"
->
+width="86"
+height="95">
 
 
 <div class="profile-info">
@@ -1480,12 +1129,8 @@ Download Resume
 
 <section class="section" id="research">
 
-<h2 class="research-heading"
-data-en="Research Interests"
-data-hi="शोध रुचियाँ">
-
-RESEARCH INTERESTS
-
+<h2 class="research-heading">
+Research Interests
 </h2>
 
 
@@ -1493,11 +1138,153 @@ RESEARCH INTERESTS
 
 Analog and Mixed-Signal Integrated Circuit Design,
 VLSI and Semiconductor Electronics,
-RFIC and High-Frequency Circuit Design,
-Electronic Devices and Instrumentation,
-Machine Learning for Electronic Design Automation.
+RFIC and High-Frequency Circuit Design.
 
 </p>
+
+</section>
+
+
+
+<!-- =========================================
+     EDUCATION
+========================================= -->
+
+<section class="section" id="education">
+
+<h2 class="section-heading">
+Education
+</h2>
+
+
+<!-- TIET -->
+
+<div class="education-entry">
+
+<div class="entry-logo">
+
+<img
+src="logos/tiet.png"
+alt="Thapar Institute logo"
+width="29"
+height="29"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
+
+</div>
+
+
+<div>
+
+<div class="entry-title">
+
+Bachelor of Engineering, Electrical Engineering
+
+<span class="entry-date">
+| 2023–2027
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Thapar Institute of Engineering &amp; Technology,
+Patiala, India
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- SRI CHAITANYA -->
+
+<div class="education-entry">
+
+<div class="entry-logo">
+
+<img
+src="logos/sri-chaitanya.png"
+alt="Sri Chaitanya logo"
+width="29"
+height="29"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
+
+</div>
+
+
+<div>
+
+<div class="entry-title">
+
+Class XII (AISSCE)
+
+<span class="entry-date">
+| 2023
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Sri Chaitanya Techno School,
+Dehradun, India
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- KENDRIYA VIDYALAYA -->
+
+<div class="education-entry">
+
+<div class="entry-logo">
+
+<img
+src="logos/kv-fri.png"
+alt="Kendriya Vidyalaya logo"
+width="29"
+height="29"
+loading="lazy"
+onerror="this.style.visibility='hidden'">
+
+</div>
+
+
+<div>
+
+<div class="entry-title">
+
+Class X (AISSE)
+
+<span class="entry-date">
+| 2021
+</span>
+
+</div>
+
+
+<div class="entry-sub">
+
+Kendriya Vidyalaya,
+Forest Research Institute,
+Dehradun, India
+
+</div>
+
+</div>
+
+</div>
+
 
 </section>
 
@@ -1509,12 +1296,8 @@ Machine Learning for Electronic Design Automation.
 
 <section class="section" id="experience">
 
-<h2 class="section-heading"
-data-en="Experience"
-data-hi="अनुभव">
-
+<h2 class="section-heading">
 Experience
-
 </h2>
 
 
@@ -1522,14 +1305,13 @@ Experience
 
 <div class="experience-entry">
 
-
 <div class="entry-logo">
 
 <img
 src="logos/thapar-dept.png"
 alt="Thapar Institute logo"
-width="65"
-height="65"
+width="29"
+height="29"
 loading="lazy"
 onerror="this.style.visibility='hidden'">
 
@@ -1567,14 +1349,13 @@ Patiala, India
 
 <div class="experience-entry">
 
-
 <div class="entry-logo">
 
 <img
 src="logos/iitjammu.png"
 alt="IIT Jammu logo"
-width="65"
-height="65"
+width="29"
+height="29"
 loading="lazy"
 onerror="this.style.visibility='hidden'">
 
@@ -1610,14 +1391,13 @@ Indian Institute of Technology Jammu, India
 
 <div class="experience-entry">
 
-
 <div class="entry-logo">
 
 <img
 src="logos/solverminds.png"
 alt="Solverminds logo"
-width="65"
-height="65"
+width="29"
+height="29"
 loading="lazy"
 onerror="this.style.visibility='hidden'">
 
@@ -1659,12 +1439,8 @@ Chennai, India
 
 <section class="section" id="projects">
 
-<h2 class="section-heading"
-data-en="Selected Projects"
-data-hi="प्रमुख परियोजनाएँ">
-
+<h2 class="section-heading">
 Selected Projects
-
 </h2>
 
 
@@ -1794,34 +1570,6 @@ voltage regulation.
 
 <h3>
 
-<a href="https://github.com/rachitsaini005/ues301-majorproject-tiet"
-target="_blank"
-rel="noopener noreferrer">
-
-Automated Irrigation System
-
-</a>
-
-</h3>
-
-<p>
-
-Developed an embedded irrigation controller integrating
-soil-moisture and environmental sensors with relay-based
-pump control for automated monitoring and water management.
-
-</p>
-
-</article>
-
-
-
-<!-- PROJECT 6 -->
-
-<article class="project-card">
-
-<h3>
-
 <a href="https://github.com/rachitsaini005/uee511-project-tiet"
 target="_blank"
 rel="noopener noreferrer">
@@ -1844,7 +1592,7 @@ machine-learning-based virtual sensing and air quality prediction.
 
 
 
-<!-- PROJECT 7 -->
+<!-- PROJECT 6 -->
 
 <article class="project-card">
 
@@ -1870,154 +1618,6 @@ and signal detection.
 </p>
 
 </article>
-
-
-
-<!-- PROJECT 8 -->
-
-<article class="project-card">
-
-<h3>
-
-<a href="https://github.com/rachitsaini005/ulc601-project-tiet"
-target="_blank"
-rel="noopener noreferrer">
-
-Transmission Line Fault Detection Using PMU Data
-
-</a>
-
-</h3>
-
-<p>
-
-Implemented a machine-learning framework for
-transmission-line fault classification using PMU
-measurements, incorporating Random Forest
-classification and SHAP-based explainability.
-
-</p>
-
-</article>
-
-
-</div>
-
-</section>
-
-
-
-<!-- =========================================
-     AWARDS
-========================================= -->
-
-<section class="section" id="awards">
-
-<h2 class="section-heading"
-data-en="Awards"
-data-hi="पुरस्कार">
-
-Awards
-
-</h2>
-
-
-<div class="awards-list">
-
-
-<!-- AWARD 1 -->
-
-<div class="award-entry">
-
-<div class="award-content">
-
-<div class="award-title">
-
-RISE-UP Research Scholarship
-
-</div>
-
-<div class="award-description">
-
-Research scholarship awarded by IIT Jammu under
-the RISE-UP programme.
-
-</div>
-
-</div>
-
-<div class="award-date">
-
-July 2026
-
-</div>
-
-</div>
-
-
-
-<!-- AWARD 2 -->
-
-<div class="award-entry">
-
-<div class="award-content">
-
-<div class="award-title">
-
-All India Merit List – CBSE Class X (AISSE)
-
-</div>
-
-<div class="award-description">
-
-School valedictorian, earning a place on the
-All India Merit List and receiving a scholarship
-from Kendriya Vidyalaya Sangathan.
-
-</div>
-
-</div>
-
-<div class="award-date">
-
-August 2021
-
-</div>
-
-</div>
-
-
-
-<!-- AWARD 3 -->
-
-<div class="award-entry">
-
-<div class="award-content">
-
-<div class="award-title">
-
-National Children's Science Congress (NCSC)
-
-</div>
-
-<div class="award-description">
-
-Secured first place among 90 projects at the KVS
-Regional Meet and advanced to the National Meet,
-representing Uttarakhand as part of a merit-selected
-13-member team.
-
-</div>
-
-</div>
-
-<div class="award-date">
-
-September 2018
-
-</div>
-
-</div>
 
 
 </div>
@@ -2053,89 +1653,6 @@ September 2018
 
 
 /* =========================================
-   FONT SIZE
-========================================= */
-
-let currentFontScale = 1;
-
-function changeFont(amount) {
-
-    currentFontScale += amount;
-
-    currentFontScale = Math.max(
-        0.85,
-        Math.min(1.25, currentFontScale)
-    );
-
-    document.documentElement.style.setProperty(
-        '--font-scale',
-        currentFontScale
-    );
-
-}
-
-
-function resetFont() {
-
-    currentFontScale = 1;
-
-    document.documentElement.style.setProperty(
-        '--font-scale',
-        1
-    );
-
-}
-
-
-
-/* =========================================
-   DISPLAY MODE
-========================================= */
-
-function setDisplayMode(highContrast) {
-
-    document.body.classList.toggle(
-        'high-contrast',
-        highContrast
-    );
-
-    document.getElementById('normalMode')
-        .classList.toggle('active', !highContrast);
-
-    document.getElementById('contrastMode')
-        .classList.toggle('active', highContrast);
-
-}
-
-
-
-/* =========================================
-   LANGUAGE
-========================================= */
-
-function setLanguage(language) {
-
-    document.documentElement.lang = language;
-
-    document.querySelectorAll('[data-en]')
-        .forEach(element => {
-
-            element.textContent =
-                element.dataset[language];
-
-        });
-
-    document.getElementById('hindiButton')
-        .classList.toggle('active', language === 'hi');
-
-    document.getElementById('englishButton')
-        .classList.toggle('active', language === 'en');
-
-}
-
-
-
-/* =========================================
    SEARCH
 ========================================= */
 
@@ -2161,7 +1678,8 @@ function searchWebsite() {
 
     if (!query) return;
 
-    const searchableContent = document.getElementById('main-content');
+    const searchableContent =
+        document.getElementById('main-content');
 
     const walker = document.createTreeWalker(
         searchableContent,
@@ -2192,8 +1710,11 @@ function searchWebsite() {
     if (match) {
 
         match.parentElement.scrollIntoView({
+
             behavior: 'smooth',
+
             block: 'center'
+
         });
 
         match.parentElement.style.outline =
